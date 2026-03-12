@@ -1,0 +1,218 @@
+================================================================================
+PATCHNOTES v1.0.0 CHEAT SHEET
+================================================================================
+Human-Curated Release Notes Manager & Multi-Format Publisher
+Built by ATLAS (Team Brain) | For: Logan Smith / Metaphy LLC
+
+QUICK START
+-----------
+1. Install:    python patchnotes.py --help
+2. New draft:  patchnotes new v1.0.0 "My Release"
+3. Add entry:  patchnotes add new "Added cool feature"
+4. Publish:    patchnotes publish
+5. Export:     patchnotes export v1.0.0 --format discord
+
+================================================================================
+CORE COMMANDS
+--------------------------------------------------------------------------------
+
+Create Draft Release:
+  patchnotes new v1.2.3
+  patchnotes new v1.2.3 "Release Title"
+  patchnotes new v2.0.0-beta "Beta Preview"
+
+Add Entry to Draft:
+  patchnotes add new "Added dark mode"
+  patchnotes add fixed "Fixed crash on startup"
+  patchnotes add changed "API response format updated"
+  patchnotes add security "Patched XSS vulnerability"
+  patchnotes add performance "40% faster startup"
+  patchnotes add removed "Removed deprecated API"
+  patchnotes add known "Known issue: X may fail on Y"
+  patchnotes add coming "Feature Z coming next release"
+
+View Draft:
+  patchnotes list
+  patchnotes list v1.2.3           (specific published version)
+
+Delete Entry (use ID from list):
+  patchnotes delete abc123
+  patchnotes delete abc1           (prefix match)
+
+Publish Draft:
+  patchnotes publish
+
+Discard Draft (PERMANENT):
+  patchnotes discard --yes
+
+================================================================================
+EXPORT FORMATS
+--------------------------------------------------------------------------------
+
+  patchnotes export                           (draft, markdown)
+  patchnotes export v1.2.3                    (published, markdown)
+  patchnotes export v1.2.3 --format discord   (Discord format)
+  patchnotes export v1.2.3 --format html      (HTML article)
+  patchnotes export v1.2.3 --format email     (email body)
+  patchnotes export v1.2.3 --format text      (plain text)
+  patchnotes export v1.2.3 --format json      (raw JSON)
+  patchnotes export v1.2.3 -f discord -o out.txt   (save to file)
+
+================================================================================
+INFO COMMANDS
+--------------------------------------------------------------------------------
+
+  patchnotes status              (project overview)
+  patchnotes history             (last 10 releases)
+  patchnotes history --limit 3   (last 3 releases)
+  patchnotes projects            (all projects)
+  patchnotes categories          (list categories + aliases)
+  patchnotes formats             (list export formats)
+  patchnotes --version           (version info)
+  patchnotes --help              (full help)
+
+================================================================================
+MULTI-PROJECT
+--------------------------------------------------------------------------------
+
+  patchnotes new v1.0.0 --project myapp
+  patchnotes add new "Feature" --project myapp
+  patchnotes publish --project myapp
+  patchnotes export v1.0.0 -f discord --project myapp
+  patchnotes status --project myapp
+  patchnotes history --project myapp
+
+================================================================================
+ENTRY CATEGORIES (+ ALIASES)
+--------------------------------------------------------------------------------
+
+  new / add / added      ->  New         [NEW]
+  fix / fixed / bug      ->  Fixed       [FIX]
+  change / changed /
+    update               ->  Changed     [CHG]
+  remove / removed /
+    delete               ->  Removed     [REM]
+  security / sec         ->  Security    [SEC]
+  perf / performance /
+    speed                ->  Performance [PRF]
+  known / issues /
+    issue                ->  Known Issues[KNW]
+  coming / next /
+    planned              ->  Coming Soon [COM]
+
+================================================================================
+VERSION FORMATS ACCEPTED
+--------------------------------------------------------------------------------
+
+  v1.2.3          Standard (recommended)
+  1.2.3           Without v-prefix (normalized to v1.2.3)
+  v2.0.0-beta     Pre-release identifier
+  v1.0.0-alpha.1  Dotted pre-release
+  v1.2            Major.minor only
+
+================================================================================
+PYTHON API
+--------------------------------------------------------------------------------
+
+  from patchnotes import PatchNotes
+
+  pn = PatchNotes(project="myapp")
+
+  pn.new_release("v1.0.0", "Title")
+  pn.add_entry("new", "Feature text")
+  pn.add_entry("fixed", "Fix text")
+  pn.delete_entry("entry_id")
+  pn.publish()
+  pn.discard_draft()
+
+  output = pn.export("v1.0.0", fmt="discord")
+  history = pn.history(limit=5)
+  status = pn.status()
+  draft = pn.get_draft()
+  release = pn.get_release("v1.0.0")
+  entries = pn.list_entries()       # draft entries
+  projects = pn.list_projects()
+
+================================================================================
+DISCORD EMOJI REFERENCE
+--------------------------------------------------------------------------------
+
+  New          :sparkles:
+  Fixed        :wrench:
+  Changed      :arrows_counterclockwise:
+  Removed      :wastebasket:
+  Security     :shield:
+  Performance  :zap:
+  Known Issues :warning:
+  Coming Soon  :crystal_ball:
+
+================================================================================
+STORAGE LOCATIONS
+--------------------------------------------------------------------------------
+
+  Windows:  C:\Users\<you>\.patchnotes\
+  Linux:    /home/<you>/.patchnotes/
+  macOS:    /Users/<you>/.patchnotes/
+
+  Files:    <project>.json          (main data)
+            <project>.backup.json   (last-known-good backup)
+
+================================================================================
+COMMON WORKFLOWS
+--------------------------------------------------------------------------------
+
+Game Patch Notes (Discord):
+  patchnotes new v0.14.2 "Weekly Patch" -p mygame
+  patchnotes add fix "Fixed boss crash" -p mygame
+  patchnotes add change "Nerfed fire damage 10%" -p mygame
+  patchnotes add coming "New dungeon in 0.15" -p mygame
+  patchnotes publish -p mygame
+  patchnotes export v0.14.2 -f discord -p mygame
+
+GitHub Release (Markdown):
+  patchnotes new v2.0.0 "Major Update"
+  patchnotes add new "Async support"
+  patchnotes add removed "Legacy API removed"
+  patchnotes add security "CVE patch"
+  patchnotes publish
+  patchnotes export v2.0.0 -f markdown -o RELEASE.md
+
+Customer Email:
+  patchnotes export v2.0.0 -f email
+
+HTML for Blog:
+  patchnotes export v2.0.0 -f html -o blog-post.html
+
+================================================================================
+TROUBLESHOOTING
+--------------------------------------------------------------------------------
+
+"A draft already exists":
+  patchnotes status           # check what version
+  patchnotes publish          # publish it
+  patchnotes discard --yes    # or discard it
+
+"Version already published":
+  patchnotes history          # confirm what's published
+  # Use next patch version: v1.2.4 instead of v1.2.3
+
+"No entries after publish":
+  patchnotes add new "Entry" before patchnotes publish
+
+"Can't export draft":
+  patchnotes export           # No version = exports draft
+  # Draft must have a version (patchnotes new v1.0.0 first)
+
+================================================================================
+RESOURCES
+--------------------------------------------------------------------------------
+
+  Documentation:  AutoProjects/PatchNotes/README.md
+  Examples:       AutoProjects/PatchNotes/EXAMPLES.md
+  GitHub:         https://github.com/DonkRonk17/PatchNotes
+  Issues:         https://github.com/DonkRonk17/PatchNotes/issues
+
+================================================================================
+ATLAS (Team Brain) | Logan Smith / Metaphy LLC | Tool #101
+"Quality is not an act, it is a habit!" -- ATLAS
+================================================================================

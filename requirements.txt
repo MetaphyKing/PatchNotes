@@ -1,0 +1,3 @@
+# PatchNotes - Zero external dependencies
+# All requirements are from Python standard library
+# Python 3.7+ required
